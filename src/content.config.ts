@@ -18,6 +18,7 @@ const writing = defineCollection({
     cover: z.string().optional(),
     lang: z.enum(['zh-TW', 'en']).default('en'),
     translation: z.string().optional(),
+    primary: z.boolean().default(true),
     relatedProjects: z.array(reference('projects')).default([]),
   }),
 });

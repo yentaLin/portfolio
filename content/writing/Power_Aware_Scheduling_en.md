@@ -10,6 +10,7 @@ featured: false
 cover: /images/Power_Aware_sch.png
 lang: en
 translation: power_aware_scheduling
+primary: true
 ---
 
 ## TL;DR
@@ -48,23 +49,143 @@ As technology advances, mobile devices require more energy, but improvements in 
 
   Modern embedded systems provide several states for adjusting chip power consumption: Active, Idle, and Sleep. We can adjust task execution times to give the CPU longer continuous Sleep Time, thereby reducing the power consumption caused by leakage current.
 
-## Dynamic Switching Power Solution
-
-### Deadline Monotonic Scheduling
+### Fixed-Priority Scheduling
 
 #### Sysclock
 
+The idea behind Sysclock is to assign the same frequency to all tasks and find the lowest frequency at which the entire task set remains schedulable.
+
+**Calculation:**
+
+1. For each task, first identify its Preemption Points (the release times of Higher-Priority Tasks) and its own Deadline.
+2. At each time point $t$, calculate the frequency required for the task to complete by that time.
+3. For each task, select the lowest frequency. Then select the highest frequency among all tasks as the Sysclock for the entire system.
+
+Assume that $C_i$ represents the CPU cycles required by a task when $f_{max}=1$:
+
+$$
+\Omega_i(t)=\frac{C_i+\sum_{j=1}^{i-1}\left\lceil\frac{t}{T_j}\right\rceil C_j}{t}
+$$
+
+$$
+\nu_i=\min_{t\in\{\text{Preemption Points},\,D_i\}}\Omega_i(t)
+$$
+
+$$
+f_{Sysclock}=\max_i(\nu_i)
+$$
+
+- **Take the Min:** Find the lowest frequency required for each task to complete before its Deadline.
+- **Take the Max:** Ensure that all tasks can complete before their Deadlines.
+- If the required frequency is greater than $f_{max}$, the task set is not schedulable under this system model.
+
 #### PM clock
+
+PMclock assigns a different frequency to each task. A Higher-Priority Task has a frequency greater than or equal to that of a Lower-Priority Task.
+
+**Calculation:**
+
+1. First use Sysclock to find the lowest common frequency required by the tasks that have not yet been assigned a frequency, and assign it to the Highest-Priority Task among them.
+2. Fix the frequencies of the tasks that have already been assigned, then recalculate the frequencies for the remaining tasks.
+3. Repeat these steps until every task has its own frequency.
+
+**Example (Lecture 10):**
+
+$$
+\tau_1=\{2,5,4\},\qquad \tau_2=\{1,20,20\}
+$$
+
+- Sysclock: $f=0.5$, with all tasks using the same frequency.
+- PMclock: $\tau_1$ uses $f_1=0.5$, so each instance requires $2/0.5=4$ time units.
+- After subtracting the execution time of four instances of $\tau_1$ before $t=20$, $\tau_2$ has $20-4(4)=4$ time units remaining.
+
+$$
+f_2=\frac{C_2}{20-4(C_1/f_1)}
+=\frac{1}{20-4(2/0.5)}
+=0.25
+$$
+
+Therefore, PMclock allows $\tau_2$ to use a lower frequency. (The complete calculation still needs to check all Preemption Points.)
 
 #### Conclusion
 
-### Earliest Deadline First Scheduling
+- **Sysclock:** Assigns the same frequency to all tasks and is the Optimal Solution among Single-Clock-Frequency approaches.
+- **PMclock:** Assigns different frequencies to different tasks, allowing Lower-Priority Tasks to use lower frequencies and further reduce Energy Consumption. However, it is not guaranteed to be the Optimal Solution among all Per-Task Frequency Assignments.
+- **Dynamic PMclock:** When the Actual Execution Time is shorter than the WCET, the resulting slack is given to the next task that satisfies the Priority condition, allowing its frequency to be reduced at Runtime.
+
+---
+
+### Dynamic-Priority Scheduling
 
 #### Static Voltage Scaling
 
+When the CPU executes tasks at $f_{max}$, Idle Time (Holes) exists in the Schedule if Utilization is less than 1.
+
+We can therefore reduce the frequency of all tasks, increasing their Execution Time and using the original Idle Time to reduce Energy Consumption.
+
+For the Periodic Tasks in the lecture ($D_i=T_i$), at $f_{max}$:
+
+$$
+U=\sum_{i=1}^{n}\frac{C_i}{T_i}
+$$
+
+Let $K$ be the factor by which Execution Time increases:
+
+$$
+K\cdot U=1
+$$
+
+$$
+K=\frac{1}{U},\qquad f=\frac{f_{max}}{K}=U\cdot f_{max}
+$$
+
+**Example (Lecture 11):**
+
+$$
+\tau_1=(1,4),\qquad\tau_2=(2,8)
+$$
+
+$$
+U=\frac14+\frac28=0.5
+$$
+
+$$
+K=2,\qquad f=\frac{f_{max}}{2}
+$$
+
+Therefore, we can reduce the CPU Frequency to half of its original value while still allowing every task to complete before its Deadline.
+
+**Limitation:** Static Voltage Scaling determines the frequency in advance based on the WCET. If the Actual Execution Time is shorter than the WCET, the resulting slack is not used further.
+
 #### Cycle-Conserving EDF
 
+Because Static Voltage Scaling uses the WCET to determine the frequency, additional slack is produced when the Actual Execution Time is shorter than the WCET.
+
+Cycle-Conserving EDF therefore uses this slack at Runtime to readjust the frequency of the remaining tasks.
+
+**Example (Lecture 11):**
+
+$$
+\tau_1=(3,6),\qquad\tau_2=(6,12)
+$$
+
+Originally:
+
+$$
+U=\frac36+\frac6{12}=1
+$$
+
+Therefore, $f_{max}$ is required to ensure that every task can complete before its Deadline.
+
+However, if the Actual Execution Time of $\tau_1$ is only 1 instead of its WCET of 3, additional slack is produced. Cycle-Conserving EDF can use this slack to reduce the frequency of the subsequent remaining tasks.
+
 #### Conclusion
+
+- **Static Voltage Scaling:** Assigns one fixed frequency to all tasks in advance based on the WCET and Utilization.
+- **Cycle-Conserving EDF:** When the Actual Execution Time is shorter than the WCET, it uses the resulting slack at Runtime to reduce the frequency of the remaining tasks.
+- **Look-Ahead EDF:** Further examines future workloads and deadlines, postponing work as much as possible and executing only the workload currently required.
+
+**Trade-off:** Using more Runtime Information generally saves more Energy, but also increases the Runtime Complexity of Scheduling.
 
 ## Static Leakage Power Solution
 
@@ -150,12 +271,48 @@ After the Iteration converges, check whether $R_i\leq D_i$ to confirm whether th
 
 ![ES-RHS scheduling example](/images/ESRHS.png)
 
-### Energy-Saved Rate-Monotonic Scheduling (ES-RMS)
+### Energy-Saving Rate-Monotonic Scheduling (ES-RMS)
 
 #### Motivation
 
-Because RHS reduces Schedulability, we change RHS back to RMS.
+Because the RHS rules introduce additional waiting time for tasks, they cause Worst-Case Blocking and reduce Schedulability. We therefore change RHS back to RMS while retaining the Energy Saver Task to ensure that the CPU can enter Deep Sleep.
+
+- **Deep Sleep Task:** Has the Highest Priority.
+- $T_{sleep} \leq T_1$: The Sleep Period must be less than or equal to the Shortest Task Period.
+- $C_{sleep} \geq C_{SleepMin}$: Ensure that each forced sleep is long enough to enter Deep Sleep.
+- There is no longer a need to wait for a Harmonizing Period Boundary.
 
 #### Real-Time Analysis
 
+Because the RHS restriction has been removed, the additional Worst-Case Blocking no longer needs to be considered:
+
+$$
+W_0=C_i
+$$
+
+Then calculate the Response Time through Iteration:
+
+$$
+W_{k+1}=C_i+\left\lceil\frac{W_k}{T_{sleep}}\right\rceil C_{sleep}+\sum_{j=1}^{i-1}\left\lceil\frac{W_k}{T_j}\right\rceil C_j
+$$
+
+where:
+
+- $C_i$: The Execution Time of the Task itself.
+- $\left\lceil\frac{W_k}{T_{sleep}}\right\rceil C_{sleep}$: Interference caused by the Energy Saver Task.
+- $\sum_{j=1}^{i-1}\left\lceil\frac{W_k}{T_j}\right\rceil C_j$: Interference caused by Higher-Priority Normal Tasks.
+
+After the Iteration converges, check whether $R_i\leq D_i$ to confirm whether the Task is Schedulable.
+
+**Difference from ES-RHS:** The additional Blocking Time caused by $T_{sleep}-C_{sleep}$ no longer needs to be calculated, so ES-RMS provides better Schedulability.
+
 ### Conclusion
+
+- **RHS:** Consolidates scattered Idle Time so the CPU has an opportunity to enter Deep Sleep.
+- **ES-RHS:** Adds an Energy Saver Task to RHS to ensure that the CPU can enter Deep Sleep. However, the additional Blocking Time caused by RHS reduces Schedulability.
+- **ES-RMS:** Removes the Worst-Case Blocking caused by RHS and improves Schedulability, but its Total Deep Sleep Time may be shorter than that of ES-RHS.
+
+**Trade-off:**
+
+- ES-RHS: Better Total Deep Sleep Time.
+- ES-RMS: Better Schedulability and potentially higher Forced Sleep Utilization.

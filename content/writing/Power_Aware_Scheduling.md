@@ -10,6 +10,7 @@ featured: false
 cover: /images/Power_Aware_sch.png
 lang: zh-TW
 translation: power_aware_scheduling_en
+primary: false
 ---
 
 ## TL;DR
@@ -39,15 +40,142 @@ translation: power_aware_scheduling_en
     $$P_{static}=V_{dd} * I_{leakage}$$
     在現代的嵌入式系統當中提供了幾總狀態來調整晶片的功耗: Active, Idle, Sleep，我們可以透過調整task的執行時間，讓CPU有更長的連續Sleep Time，藉此降低漏電流產生的功耗
 
-## Dynamic Switching power Solution
-### Deadline Monotonic Scheduling
+### Fixed-Priority Scheduling
 #### Sysclock
+
+Sysclock的概念是給予所有task一個統一的frequency，並且找到可以讓整個taskset都Schedulable的最低頻率。
+
+**計算方式：**
+1. 對於每個task，先找出他的Preemption Points（Higher Priority Tasks的release time）以及自己的Deadline。
+2. 在每個時間點$t$，計算task能夠在這個時間前完成所需要的frequency。
+3. 對於每個task，選出最低的frequency；最後再從所有task當中選出最高的frequency，作為整個系統的Sysclock。
+
+假設$C_i$代表task在$f_{max}=1$時需要的CPU cycles：
+
+$$
+\Omega_i(t)=\frac{C_i+\sum_{j=1}^{i-1}\left\lceil\frac{t}{T_j}\right\rceil C_j}{t}
+$$
+
+$$
+\nu_i=\min_{t\in\{\text{Preemption Points},\,D_i\}}\Omega_i(t)
+$$
+
+$$
+f_{Sysclock}=\max_i(\nu_i)
+$$
+
+- **取Min**：找出每個task在Deadline前完成所需要的最低frequency。
+- **取Max**：確保所有task都能夠在Deadline前完成。
+- 若所需frequency大於$f_{max}$，代表在這個系統模型下無法Schedulable。
+
 #### PM clock
+
+PMclock給予每個task不同的frequency，Priority越高的task，其frequency會大於等於Lower Priority Task。
+
+
+**計算方式：**
+1. 先使用Sysclock找出目前尚未分配frequency的tasks所需要的最低共同frequency，並分配給其中Highest Priority Task。
+2. 固定已分配task的frequency，重新計算剩下tasks的frequency。
+3. 重複上述步驟，直到每個task都有自己的frequency。
+
+**Example（Lecture 10）：**
+
+$$
+\tau_1=\{2,5,4\},\qquad \tau_2=\{1,20,20\}
+$$
+
+- Sysclock：$f=0.5$，所有task使用相同frequency。
+- PMclock：$\tau_1$使用$f_1=0.5$，因此每個instance需要$2/0.5=4$個time units。
+- $\tau_2$在$t=20$前扣掉四次$\tau_1$的執行時間後，還剩下$20-4(4)=4$個time units。
+
+$$
+f_2=\frac{C_2}{20-4(C_1/f_1)}
+=\frac{1}{20-4(2/0.5)}
+=0.25
+$$
+
+因此PMclock可以讓$\tau_2$使用更低的frequency。（完整計算仍需要檢查所有Preemption Points。）
+
 #### Conclusion
-### Early Deadline First Scheduling
-#### Static Voltage Scaling: 
-#### Cycle Conserving EDF:
+
+- **Sysclock**：給予所有task統一的frequency，是Single-Clock-Frequency方式當中的Optimal Solution。
+- **PMclock**：給予不同task不同的frequency，讓Lower Priority Task可以使用更低的frequency，進一步降低Energy Consumption；但不保證是所有Per-Task Frequency Assignments當中的Optimal Solution。
+- **Dynamic PMclock**：若是Actual Execution Time小於WCET，將產生的slack給予下一個符合Priority條件的task，並且在Runtime降低frequency。
+
+---
+
+### Dynamic-Priority Scheduling
+
+#### Static Voltage Scaling
+
+當CPU使用$f_{max}$執行task時，如果Utilization小於1，Schedule當中會存在一些Idle Time（Holes）。
+
+因此我們可以降低所有task的frequency，讓Execution Time增加，利用原本的Idle Time來降低Energy Consumption。
+
+對於Lecture中的Periodic Tasks（$D_i=T_i$），在$f_{max}$下：
+
+$$
+U=\sum_{i=1}^{n}\frac{C_i}{T_i}
+$$
+
+令$K$為Execution Time增加的比例：
+
+$$
+K\cdot U=1
+$$
+
+$$
+K=\frac{1}{U},\qquad f=\frac{f_{max}}{K}=U\cdot f_{max}
+$$
+
+**Example（Lecture 11）：**
+
+$$
+\tau_1=(1,4),\qquad\tau_2=(2,8)
+$$
+
+$$
+U=\frac14+\frac28=0.5
+$$
+
+$$
+K=2,\qquad f=\frac{f_{max}}{2}
+$$
+
+因此我們可以將CPU Frequency降低為原本的一半，仍然讓所有task在Deadline前完成。
+
+**限制**：Static Voltage Scaling是根據WCET事先決定frequency，若是Actual Execution Time小於WCET，產生的slack不會被進一步利用。
+
+#### Cycle-Conserving EDF
+
+由於Static Voltage Scaling使用WCET來決定frequency，當Actual Execution Time小於WCET時，會有額外的slack產生。
+
+因此Cycle-Conserving EDF會在Runtime利用這些slack，重新調整remaining tasks的frequency。
+
+**Example（Lecture 11）：**
+
+$$
+\tau_1=(3,6),\qquad\tau_2=(6,12)
+$$
+
+原本：
+
+$$
+U=\frac36+\frac6{12}=1
+$$
+
+因此需要使用$f_{max}$才能確保所有task都能夠在Deadline前完成。
+
+但若是$\tau_1$的Actual Execution Time只有1，而不是WCET的3，就會產生額外的slack。Cycle-Conserving EDF可以將這些slack用來降低後續remaining tasks的frequency。
+
 #### Conclusion
+
+- **Static Voltage Scaling**：根據WCET與Utilization，事先給予所有task一個固定的frequency。
+- **Cycle-Conserving EDF**：若是Actual Execution Time小於WCET，在Runtime利用產生的slack，降低remaining tasks的frequency。
+- **Look-Ahead EDF**：進一步查看未來的workload與deadline，盡可能延後工作，只執行目前必要的workload。
+
+**Trade-off**：利用越多Runtime Information，通常能夠節省更多Energy，但Scheduling的Runtime Complexity也會增加。
+
 
 ## Static Leakage Power Solution
 現代的 MCU 支援多種不同的 sleep states，包含 Active、Idle、Sleep，它們相對應所需要的功耗也差很多，但是 Sleep 到 Active 所需的時間也比 Idle 到 Active 所需的時間多很多，所以這個小節主要是要探討要怎麼去分配 sleep 的時間來降低我們所需要的功耗。
@@ -121,10 +249,47 @@ $$
 
 ![ES-RHS 排程示意圖](/images/ESRHS.png)
 
-### Energy Saved Rate Monotonic Scheduling(ES-RMS)
+### Energy-Saving Rate-Monotonic Scheduling (ES-RMS)
+
 #### Motivation
-由於 RHS 會降低 Schedulability，我們將 RHS 改回 RMS。
+由於RHS的規則會讓task產生額外的waiting time，造成Worst-Case Blocking，進而降低Schedulability，因此我們將RHS改回RMS，但仍然保留Energy Saver Task來確保CPU能夠進入Deep Sleep。
+
+- **Deep Sleep Task**：具有Highest Priority
+- $T_{sleep} \leq T_1$：Sleep Period需要小於等於Shortest Task Period
+- $C_{sleep} \geq C_{SleepMin}$：確保每次forced sleep都有足夠的時間進入Deep Sleep
+- 不再需要等待Harmonizing Period Boundary
 
 #### Real Time Analysis
 
+由於我們移除了RHS的限制，因此不再需要考慮額外的Worst-Case Blocking：
+
+$$
+W_0=C_i
+$$
+
+接著透過Iteration計算Response Time：
+
+$$
+W_{k+1}=C_i+\left\lceil\frac{W_k}{T_{sleep}}\right\rceil C_{sleep}+\sum_{j=1}^{i-1}\left\lceil\frac{W_k}{T_j}\right\rceil C_j
+$$
+
+其中：
+- $C_i$：Task本身的Execution Time
+- $\left\lceil\frac{W_k}{T_{sleep}}\right\rceil C_{sleep}$：Energy Saver Task造成的Interference
+- $\sum_{j=1}^{i-1}\left\lceil\frac{W_k}{T_j}\right\rceil C_j$：Higher Priority Normal Tasks造成的Interference
+
+當Iteration收斂後，檢查 $R_i\leq D_i$，確認Task是否Schedulable。
+
+**與ES-RHS的差異**：不再需要計算 $T_{sleep}-C_{sleep}$ 所造成的額外Blocking Time，因此ES-RMS有更好的Schedulability。
+
 ### Conclusion
+
+- **RHS**：將分散的Idle Time集中，讓CPU有機會進入Deep Sleep
+- **ES-RHS**：在RHS的基礎上加入Energy Saver Task，確保CPU能夠進入Deep Sleep，但因為RHS造成額外的Blocking Time，降低Schedulability
+- **ES-RMS**：移除RHS造成的Worst-Case Blocking，改善Schedulability，但Total Deep Sleep Time可能比ES-RHS少
+
+**Trade-off:**
+- ES-RHS：較好的Total Deep Sleep Time
+- ES-RMS：較好的Schedulability，並且可能有更高的Forced Sleep Utilization
+
+

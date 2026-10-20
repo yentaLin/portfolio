@@ -4,12 +4,13 @@ import { render } from 'astro:content';
 import Document from '../../layouts/Document.astro';
 import {
   getWriting,
+  getAllWriting,
   getProjects,
   formatDate,
   readingTime,
 } from '../../lib/content';
 export async function getStaticPaths() {
-  return (await getWriting()).map((article) => ({
+  return (await getAllWriting()).map((article) => ({
     params: { id: article.id },
     props: { article },
   }));
@@ -60,7 +61,7 @@ const meta = [
         ))}
       </section>
     )}
-    <nav class="article-pagination" aria-label="More articles">
+    {index >= 0 && <nav class="article-pagination" aria-label="More articles">
       {articles[index + 1] && (
         <a href={url(`/writing/${articles[index + 1].id}/`)}>
           ← Previous: {articles[index + 1].data.title}
@@ -71,7 +72,7 @@ const meta = [
           Next: {articles[index - 1].data.title} →
         </a>
       )}
-    </nav>
+    </nav>}
     <a class="back-link" href={url('/writing/')}>
       ← Back to writing
     </a>

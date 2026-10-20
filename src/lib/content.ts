@@ -1,8 +1,10 @@
 import { getCollection } from 'astro:content';
-export const getWriting = async () =>
+export const getAllWriting = async () =>
   (await getCollection('writing', ({ data }) => !data.draft)).sort(
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
   );
+export const getWriting = async () =>
+  (await getAllWriting()).filter(({ data }) => data.primary);
 export const getProjects = async () =>
   (await getCollection('projects', ({ data }) => !data.draft)).sort(
     (a, b) =>
