@@ -15,6 +15,9 @@ const writing = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './content/writing' }),
   schema: z.object({
     ...common,
+    cover: z.string().optional(),
+    lang: z.enum(['zh-TW', 'en']).default('en'),
+    translation: z.string().optional(),
     relatedProjects: z.array(reference('projects')).default([]),
   }),
 });

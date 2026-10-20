@@ -42,6 +42,13 @@ const meta = [
   date={article.data.date}
   updated={article.data.updated}
   pdfHref={url(`/writing/${article.id}/note.pdf`)}
+  cover={article.data.cover ? url(article.data.cover) : undefined}
+  lang={article.data.lang}
+  translationHref={
+    article.data.translation
+      ? url(`/writing/${article.data.translation}/`)
+      : undefined
+  }
 >
   <Content />
   <div slot="after">

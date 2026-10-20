@@ -12,6 +12,9 @@ interface Props {
   date?: Date;
   updated?: Date;
   pdfHref?: string;
+  cover?: string;
+  lang?: 'zh-TW' | 'en';
+  translationHref?: string;
 }
 const {
   title,
@@ -23,6 +26,9 @@ const {
   date,
   updated,
   pdfHref,
+  cover,
+  lang,
+  translationHref,
 } = Astro.props;
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
@@ -44,11 +50,22 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
     <h1>{title}</h1>
     <p class="document-description">{description}</p>
     <p class="document-meta mono">{meta}</p>
-    {pdfHref && (
-      <a class="pdf-download" href={pdfHref} download={`${title}.pdf`}>
-        Download PDF ↓
-      </a>
-    )}
+    <div class="document-actions">
+      {translationHref && (
+        <a
+          class="language-toggle"
+          href={translationHref}
+          hreflang={lang === 'zh-TW' ? 'en' : 'zh-TW'}
+        >
+          {lang === 'zh-TW' ? 'English' : '繁體中文'}
+        </a>
+      )}
+      {pdfHref && (
+        <a class="pdf-download" href={pdfHref} download={`${title}.pdf`}>
+          Download PDF ↓
+        </a>
+      )}
+    </div>
     <div class="tags">
       {tags.map((tag) =>
         kind === 'writing' ? (
@@ -59,6 +76,11 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
       )}
     </div>
   </header>
+  {cover && (
+    <figure class="document-cover">
+      <img src={cover} alt={`${title} cover`} width="1536" height="1024" />
+    </figure>
+  )}
   <div class="document-layout">
     <article class="prose document-body">
       <slot />
