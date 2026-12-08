@@ -5,8 +5,7 @@ date: 2025-01-01
 period: 2024.09 — 2025.01
 category: COMPUTER VISION
 tags: [RT-DETR, Python, Streamlit]
-featured: true
-order: 2
+order: 5
 role: Research project · National Cheng Kung University
 links:
   - label: GitHub (personal fork)
@@ -20,6 +19,10 @@ Aerial search and rescue requires identifying people in imagery. Beyond a traine
 ## What I built
 
 Curated aerial search-and-rescue imagery, developed an **RT-DETR** person detector, and integrated it into a **local Streamlit inference application** with model loading and execution for Tainan City Government Fire Bureau.
+
+## Team
+
+Led a team of 6, coordinating requirements and field testing with Tainan City Government Fire Bureau.
 
 ## Results
 

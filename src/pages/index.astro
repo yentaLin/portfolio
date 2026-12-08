@@ -12,6 +12,8 @@ const projects = (await getProjects())
   .slice(0, 3);
 const articles = (await getWriting()).slice(0, 3);
 const homepageExperience = [
+  experience.find((item) => item.project === 'kvthrift'),
+  experience.find((item) => item.project === 'rtmon'),
   experience.find(
     (item) => item.role === 'LLM Quantization for Edge Deployment',
   ),
@@ -112,7 +114,10 @@ const homepageExperience = [
   <section class="contact section">
     <span class="eyebrow">LET’S CONNECT</span>
     <h2>Have an interesting problem in mind?</h2>
-    <p>Let’s talk ML systems, efficient inference, or systems engineering.</p>
+    <p>
+      Let’s talk ML systems, on-device inference, or embedded and real-time
+      systems.
+    </p>
     <a class="contact-email" href={`mailto:${site.email}`}>
       {site.email} <span aria-hidden="true">↗</span>
     </a>
