@@ -8,7 +8,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/yenta1129/',
   identity: 'ML Systems · On-Device Inference · Embedded & Real-Time',
   intro:
-    'I’m an ECE master’s student at Carnegie Mellon University. I work on LLM inference under memory pressure, low-bit quantization, and Linux kernel and real-time systems. Recently I built KVThrift, a KV-cache offloading engine for LLMs on Apple Silicon, and RTMON, a PREEMPT_RT kernel module for periodic real-time tasks.',
+    'I’m an ECE master’s student at CMU. This fall I built KVThrift, which lets an LLM on a 16 GB Mac give memory back to macOS, and RTMON, a kernel module for periodic real-time tasks.',
   background:
     'My work spans electrical engineering at NCKU, STM32 firmware and CAN bus with Formula Racing, LLM quantization research, and data science and R&D internships at MoBagel. I’m now at CMU, focusing on ML systems and embedded systems.',
   quickFacts: [
