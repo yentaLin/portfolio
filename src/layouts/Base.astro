@@ -19,11 +19,9 @@ const {
 const fullTitle = title ? `${title} — ${site.name}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const nav = [
-  ['/', 'Home'],
-  ['/about/', 'About'],
   ['/projects/', 'Projects'],
-  ['/writing/', 'Writing'],
-  ['/experience/', 'Experience'],
+  ['/writing/', 'Blog'],
+  ['/about/', 'About'],
 ];
 ---
 
@@ -48,11 +46,12 @@ const nav = [
       <meta property="article:modified_time" content={updated.toISOString()} />
     )}
     <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#f5f7fa" />
+    <slot name="head" />
+    <meta name="theme-color" content="#faf7f0" />
     <link
       rel="alternate"
       type="application/rss+xml"
-      title="Writing by Yen-Ta Lin"
+      title="Blog by Yen-Ta Lin"
       href={url('/rss.xml')}
     />
     <script is:inline>
