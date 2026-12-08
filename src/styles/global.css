@@ -150,8 +150,8 @@ p {
   display: inline-block;
 }
 .wordmark-name {
-  font-size: 14px;
-  letter-spacing: 0.1px;
+  font-size: 22px;
+  letter-spacing: -0.2px;
   font-weight: 600;
 }
 .header-controls {
@@ -192,7 +192,14 @@ p {
   place-items: center;
 }
 .intro {
-  padding: 92px 0 84px;
+  padding: 72px 0 64px;
+}
+.intro .eyebrow {
+  margin-bottom: 20px;
+}
+.intro .intro-description {
+  font-size: 17px;
+  color: var(--text);
 }
 .intro h1 {
   font-family: var(--serif);
@@ -332,6 +339,32 @@ p {
   font-size: 13px;
   max-width: 750px;
   line-height: 1.85;
+}
+.project-row.has-cover {
+  grid-template-columns: 33px 1fr 200px 30px;
+}
+.project-thumb {
+  align-self: center;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  overflow: hidden;
+}
+.project-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  padding: 8px;
+}
+.document-cover.project-cover {
+  background: #fff;
+  max-width: 760px;
+}
+.document-cover.project-cover img {
+  max-height: 560px;
+  object-fit: contain;
+  padding: 16px;
 }
 .row-arrow {
   font-size: 24px;
@@ -976,7 +1009,7 @@ p {
     min-height: auto;
   }
   .wordmark-name {
-    font-size: 12px;
+    font-size: 18px;
   }
   .header-controls {
     width: 100%;
@@ -1052,6 +1085,14 @@ p {
     grid-template-columns: 21px minmax(0, 1fr) 18px;
     gap: 10px;
     padding: 24px 0;
+  }
+  .project-row.has-cover {
+    grid-template-columns: 21px minmax(0, 1fr) 18px;
+  }
+  .project-thumb {
+    grid-column: 2;
+    grid-row: 2;
+    max-width: 320px;
   }
   .project-row h3 {
     font-size: 18px;

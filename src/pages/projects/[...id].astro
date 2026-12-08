@@ -25,6 +25,8 @@ const related = (await getWriting()).filter(
   meta={[project.data.period, project.data.role].filter(Boolean).join(' / ')}
   tags={project.data.tags}
   headings={headings}
+  cover={project.data.cover ? url(project.data.cover) : undefined}
+  coverAlt={project.data.coverAlt}
 >
   <Content />
   <div slot="after">

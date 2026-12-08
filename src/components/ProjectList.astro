@@ -9,7 +9,10 @@ const { projects } = Astro.props;
 
 <div class="project-list">
   {projects.map((project, index) => (
-    <a class="project-row" href={url(`/projects/${project.id}/`)}>
+    <a
+      class:list={['project-row', { 'has-cover': project.data.cover }]}
+      href={url(`/projects/${project.id}/`)}
+    >
       <span class="project-index mono">
         {String(index + 1).padStart(2, '0')}
       </span>
@@ -23,6 +26,15 @@ const { projects } = Astro.props;
           ))}
         </div>
       </div>
+      {project.data.cover && (
+        <span class="project-thumb">
+          <img
+            src={url(project.data.cover)}
+            alt={project.data.coverAlt ?? ''}
+            loading="lazy"
+          />
+        </span>
+      )}
       <span class="row-arrow" aria-hidden="true">
         ↗
       </span>

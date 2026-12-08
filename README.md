@@ -22,3 +22,14 @@ Markdown 中的根目錄連結（例如 `/projects/`）會在建置時自動加�
 使用 `npm run preview` 預覽下載功能（開發伺服器 `npm run dev` 不提供建置產生的 PDF）。若要使用自訂 Chromium，可設定 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`。
 
 建置後可執行 `node scripts/verify-pdfs.mjs`，驗證實際下載、PDF 格式、響應式版面與草稿排除。
+
+## 專案圖片
+
+把圖片放在 `public/images/projects/<專案 id>/`，再在專案的 frontmatter 加上：
+
+```yaml
+cover: /images/projects/<專案 id>/cover.png
+coverAlt: 圖片的文字描述
+```
+
+`cover` 會顯示在專案列表的縮圖和專案頁最上方。內文也可以直接用 `![描述](/images/projects/<專案 id>/xxx.png)` 插入更多圖片，路徑前綴會在建置時自動補上。
