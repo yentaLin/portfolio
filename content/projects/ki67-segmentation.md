@@ -11,14 +11,14 @@ role: Research project · National Cheng Kung University
 
 ## The problem and data
 
-This project focused on identifying and separating nuclei in Ki-67 pathology images. I curated and labeled images for semi-supervised cell segmentation research.
+The goal was to find and separate nuclei in Ki-67 pathology images. I curated and labeled images for semi-supervised cell segmentation.
 
 ## Implementation
 
-Reproduced **UniMatch**, establishing the strongest baseline across the study experiments, and applied **watershed post-processing** to separate adjacent nuclei.
+I reproduced UniMatch, which was the strongest baseline in the study's experiments, and applied watershed post-processing to separate adjacent nuclei.
 
 ## Results
 
-The approach achieved **79% mIoU** on study data. This describes segmentation performance in the study and does not establish validation for clinical use or other data distributions.
+It reached 79% mIoU on the study data. It was not validated for clinical use or on other data distributions.
 
-[View research experience →](/experience/)
+[Experience →](/about/#experience)

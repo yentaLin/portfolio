@@ -14,11 +14,11 @@ links:
 
 ## The problem
 
-Aerial search and rescue requires identifying people in imagery. Beyond a trained detector, field use needs a practical way to load the model and run inference locally.
+Search-and-rescue teams need to spot people in drone imagery. For field use, they also need a simple way to load the model and run it locally.
 
 ## What I built
 
-Curated aerial search-and-rescue imagery, developed an **RT-DETR** person detector, and integrated it into a **local Streamlit inference application** with model loading and execution for Tainan City Government Fire Bureau.
+We curated aerial search-and-rescue imagery, trained an RT-DETR person detector, and put it into a local Streamlit inference app for Tainan City Government Fire Bureau.
 
 ## Team
 
@@ -33,12 +33,12 @@ Evaluation on fire-department data achieved:
 | Precision | 78%    |
 | Recall    | 92%    |
 
-These metrics describe the study dataset, rather than performance across all flight altitudes, weather conditions, or rescue scenarios.
+These numbers are for the study dataset. They don't cover every flight altitude, weather condition, or rescue scenario.
 
-The project won **first place in the Tainan City Hackathon** and **first place in the Undergraduate Project Competition**.
+The project won first place in the Tainan City Hackathon and first place in the Undergraduate Project Competition.
 
-## From model to tool
+## Code
 
-The work covered data curation, detection, and interface integration. The linked GitHub repository is a personal fork; see the repository for upstream code and licensing.
+The linked GitHub repository is a personal fork. See it for the upstream code and license.
 
-[View research experience →](/experience/)
+[Experience →](/about/#experience)

@@ -12,18 +12,18 @@ role: Course project · CMU Embedded Real-Time Systems
 
 ## The problem
 
-Periodic real-time work, such as a control loop or a sensor job, needs to be released on time every period, even when every core is busy. This project built that service into the Linux kernel.
+Periodic real-time work, such as a control loop or a sensor job, needs to be released on time every period, even when every core is busy. RTMON provides that as a Linux kernel service.
 
 ## What I built
 
-- A **Linux kernel module** with a **misc-device IOCTL interface** on Raspberry Pi 4 running **PREEMPT_RT**, which turns user processes into periodic real-time tasks.
-- Each period is released with **per-task hrtimers and wait queues**.
-- **Lost wakeups** are prevented with a per-period generation counter.
-- **Cancel and task-exit teardown** is race-free: hrtimers are stopped before task records are freed, and record lifetime is managed with **RCU and kref**.
+- A Linux kernel module with a misc-device IOCTL interface on Raspberry Pi 4 running PREEMPT_RT, which turns user processes into periodic real-time tasks.
+- Each period is released with per-task hrtimers and wait queues.
+- Lost wakeups are prevented with a per-period generation counter.
+- Cancel and task-exit teardown is race-free: hrtimers are stopped before task records are freed, and record lifetime is managed with RCU and kref.
 
 ## Results
 
-Benchmarked across 8 load and scheduling-policy setups with **0 deadline misses**. Under full 4-core load:
+Benchmarked across 8 load and scheduling-policy setups with 0 deadline misses. Under full 4-core load:
 
 | p99 response time (10 ms job, 50 ms period) | Result   |
 | ------------------------------------------- | -------- |
