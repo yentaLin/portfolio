@@ -3,22 +3,44 @@ import Base from '../../layouts/Base.astro';
 import ProjectList from '../../components/ProjectList.astro';
 import { getProjects } from '../../lib/content';
 const projects = await getProjects();
+const groups = [
+  {
+    name: 'ML Systems',
+    match: (c = '') => c.startsWith('ML'),
+  },
+  {
+    name: 'Embedded & Real-Time',
+    match: (c = '') => c.startsWith('EMBEDDED'),
+  },
+  {
+    name: 'Earlier ML Research',
+    match: (c = '') => !c.startsWith('ML') && !c.startsWith('EMBEDDED'),
+  },
+]
+  .map((g) => ({
+    name: g.name,
+    projects: projects.filter((p) => g.match(p.data.category)),
+  }))
+  .filter((g) => g.projects.length > 0);
 ---
 
 <Base
   title="Projects"
-  description="Engineering projects in LLM quantization, aerial search and rescue, and embedded vehicle control."
+  description="Projects in ML systems, on-device LLM inference, quantization, and embedded and real-time systems."
 >
   <header class="page-heading">
     <p class="eyebrow">SELECTED ENGINEERING WORK</p>
     <h1>
       Projects<span class="accent">.</span>
     </h1>
-    <p>
-      From a problem to a working system.
-      <br />
-      Implementations, technical decisions, and lessons along the way.
-    </p>
+    <p>From a problem to a working system.</p>
   </header>
-  <ProjectList projects={projects} />
+  {groups.map((group) => (
+    <section class="section">
+      <div class="section-heading">
+        <h2>{group.name}</h2>
+      </div>
+      <ProjectList projects={group.projects} />
+    </section>
+  ))}
 </Base>

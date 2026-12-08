@@ -10,7 +10,11 @@ const { articles } = Astro.props;
 
 <div class="article-list">
   {articles.map((article) => (
-    <article class="article-row" data-tags={JSON.stringify(article.data.tags)}>
+    <article
+      class="article-row"
+      data-tags={JSON.stringify(article.data.tags)}
+      data-category={article.data.category ?? ''}
+    >
       <div class="article-date mono">
         <time datetime={article.data.date.toISOString()}>
           {formatDate(article.data.date)}

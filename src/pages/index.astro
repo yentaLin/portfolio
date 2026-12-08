@@ -6,20 +6,10 @@ import ProjectList from '../components/ProjectList.astro';
 import ArticleList from '../components/ArticleList.astro';
 import { getProjects, getWriting } from '../lib/content';
 import { site } from '../data/site';
-import { experience } from '../data/experience';
 const projects = (await getProjects())
   .filter((p) => p.data.featured)
   .slice(0, 3);
 const articles = (await getWriting()).slice(0, 3);
-const homepageExperience = [
-  experience.find((item) => item.project === 'kvthrift'),
-  experience.find((item) => item.project === 'rtmon'),
-  experience.find(
-    (item) => item.role === 'LLM Quantization for Edge Deployment',
-  ),
-  experience.find((item) => item.role === 'Research & Development Intern'),
-  experience.find((item) => item.role === 'Electrical & Controls Team Lead'),
-].filter((item) => item !== undefined);
 ---
 
 <Base>
@@ -47,10 +37,10 @@ const homepageExperience = [
   <section class="section">
     <div class="section-heading">
       <h2>
-        <span class="mono section-number">02 /</span> Recent writing
+        <span class="mono section-number">02 /</span> Latest posts
       </h2>
       <a class="text-link" href={url('/writing/')}>
-        Writing index <span aria-hidden="true">↗</span>
+        All posts <span aria-hidden="true">↗</span>
       </a>
     </div>
     {articles.length ? (
@@ -70,46 +60,6 @@ const homepageExperience = [
         </span>
       </div>
     )}
-  </section>
-  <section class="section">
-    <div class="section-heading">
-      <h2>
-        <span class="mono section-number">03 /</span> Currently exploring
-      </h2>
-      <span class="eyebrow">WHAT I’M LEARNING NOW</span>
-    </div>
-    <div class="exploration-list">
-      {site.exploring.map((item) => (
-        <article>
-          <span class="mono">{item.number}</span>
-          <div>
-            <h3>{item.name}</h3>
-            <p>{item.text}</p>
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
-  <section class="section home-experience">
-    <div class="section-heading">
-      <h2>
-        <span class="mono section-number">04 /</span> Experience
-      </h2>
-      <a class="text-link" href={url('/experience/')}>
-        Full experience <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-    <div class="home-experience-list">
-      {homepageExperience.map((item) => (
-        <article>
-          <p class="mono">{item.period}</p>
-          <div>
-            <h3>{item.role}</h3>
-            <p>{item.organization}</p>
-          </div>
-        </article>
-      ))}
-    </div>
   </section>
   <section class="contact section">
     <span class="eyebrow">LET’S CONNECT</span>

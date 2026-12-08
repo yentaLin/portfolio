@@ -4,41 +4,46 @@ import Base from '../../layouts/Base.astro';
 import ArticleList from '../../components/ArticleList.astro';
 import { getWriting } from '../../lib/content';
 const articles = await getWriting();
-const tags = [...new Set(articles.flatMap((a) => a.data.tags))].sort();
+const categoryOrder = ['Paper Notes', 'Course Notes', 'Dev Log'];
+const categories = [
+  ...new Set(articles.map((a) => a.data.category).filter(Boolean)),
+].sort(
+  (a, b) =>
+    (categoryOrder.indexOf(a!) + 1 || 99) -
+    (categoryOrder.indexOf(b!) + 1 || 99),
+) as string[];
 ---
 
 <Base
-  title="Writing"
-  description="Technical articles and notes on ML systems, computer systems, and engineering."
+  title="Blog"
+  description="Paper notes, course notes, and dev logs on ML systems, computer systems, and embedded systems."
 >
   <header class="page-heading">
     <p class="eyebrow">NOTES FROM THE WORKBENCH</p>
     <h1>
-      Learn, build, write<span class="accent">.</span>
+      Blog<span class="accent">.</span>
     </h1>
-    <p>
-      Turning observations into understanding.
-      <br />
-      Notes on systems, models, and questions worth revisiting.
-    </p>
+    <p>Paper notes, course notes, and dev logs.</p>
   </header>
   {articles.length > 0 ? (
     <>
-      <div class="filter-bar" aria-label="Filter articles by tag">
-        <button data-tag="" aria-pressed="true">
+      <div class="filter-bar" aria-label="Filter posts by category">
+        <button data-category="" aria-pressed="true">
           All <span>{articles.length}</span>
         </button>
-        {tags.map((tag) => (
-          <button data-tag={tag} aria-pressed="false">
-            {tag}
+        {categories.map((category) => (
+          <button data-category={category} aria-pressed="false">
+            {category}{' '}
+            <span>
+              {articles.filter((a) => a.data.category === category).length}
+            </span>
           </button>
         ))}
       </div>
       <p id="filter-status" class="sr-only" aria-live="polite"></p>
       <ArticleList articles={articles} />
       <p id="no-results" hidden>
-        No articles with this tag yet.{' '}
-        <a href={url('/writing/')}>View all articles</a>
+        No posts here yet. <a href={url('/writing/')}>View all posts</a>
       </p>
     </>
   ) : (
@@ -57,36 +62,48 @@ const tags = [...new Set(articles.flatMap((a) => a.data.tags))].sort();
   )}
 </Base>
 <script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-tag]');
+  const buttons = document.querySelectorAll<HTMLButtonElement>(
+    'button[data-category]',
+  );
   const rows = document.querySelectorAll<HTMLElement>(
     '.article-row[data-tags]',
   );
-  function filter(tag: string) {
+  function filter(category: string, tag: string) {
     let count = 0;
     rows.forEach((row) => {
-      const match = !tag || JSON.parse(row.dataset.tags || '[]').includes(tag);
+      const match =
+        (!category || row.dataset.category === category) &&
+        (!tag || JSON.parse(row.dataset.tags || '[]').includes(tag));
       row.hidden = !match;
       if (match) count++;
     });
     buttons.forEach((button) =>
-      button.setAttribute('aria-pressed', String(button.dataset.tag === tag)),
+      button.setAttribute(
+        'aria-pressed',
+        String(!tag && button.dataset.category === category),
+      ),
     );
     const status = document.querySelector('#filter-status');
-    if (status) status.textContent = `Showing ${count} articles`;
+    if (status) status.textContent = `Showing ${count} posts`;
     const empty = document.querySelector<HTMLElement>('#no-results');
     if (empty) empty.hidden = count > 0;
   }
+  const fromUrl = () => {
+    const params = new URL(location.href).searchParams;
+    filter(params.get('category') || '', params.get('tag') || '');
+  };
   buttons.forEach((button) =>
     button.addEventListener('click', () => {
-      const tag = button.dataset.tag || '';
+      const category = button.dataset.category || '';
       const url = new URL(location.href);
-      tag ? url.searchParams.set('tag', tag) : url.searchParams.delete('tag');
+      url.searchParams.delete('tag');
+      category
+        ? url.searchParams.set('category', category)
+        : url.searchParams.delete('category');
       history.pushState({}, '', url);
-      filter(tag);
+      filter(category, '');
     }),
   );
-  window.addEventListener('popstate', () =>
-    filter(new URL(location.href).searchParams.get('tag') || ''),
-  );
-  filter(new URL(location.href).searchParams.get('tag') || '');
+  window.addEventListener('popstate', fromUrl);
+  fromUrl();
 </script>

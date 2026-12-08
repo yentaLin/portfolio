@@ -5,7 +5,7 @@ description: Notes on a required reading for LLM Systems at CMU, exploring how L
 date: 2026-09-21
 updated: 2026-09-21
 tags: [LLM Systems, GPU, Inference, VLLM-metal]
-category: Paper Notes
+category: Dev Log
 draft: false
 featured: false
 ---
