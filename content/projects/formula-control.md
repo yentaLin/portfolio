@@ -1,6 +1,6 @@
 ---
 title: Formula Racing Embedded Control
-description: Connecting six vehicle subsystems through STM32 firmware, CAN communication, and hands-on integration.
+description: STM32 firmware and CAN bus communication across six subsystems of a Formula Student car.
 date: 2023-08-01
 period: 2022.03 — 2023.08
 category: EMBEDDED SYSTEMS
@@ -11,7 +11,7 @@ role: Electrical & Controls Team Lead · NCKU Formula Racing
 
 ## The problem
 
-Vehicle control brings software and hardware together. This project used **STM32F407 (ARM Cortex-M4)** firmware and **CAN bus** communication across six vehicle subsystems, including EMRAX-208 motor control and vehicle integration.
+I worked on the electrical and control side of the NCKU Formula Student car: STM32F407 (ARM Cortex-M4) firmware and CAN bus communication across six vehicle subsystems, including the EMRAX-208 motor controller.
 
 ## Firmware and integration
 
@@ -23,10 +23,8 @@ Vehicle control brings software and hardware together. This project used **STM32
 
 During integration, CAN communication with the motor controller failed. Using an oscilloscope, I traced the problem to an open circuit in an adapter cable and restored communication with the EMRAX-208 motor controller.
 
-The issue crossed firmware, communication, and physical wiring. Following the actual signal path was essential to finding its cause.
-
 ## Team results
 
-The team placed **first in Formula Student Taiwan in 2022** and **third in 2023**. These were shared results across the whole team.
+The team placed first in Formula Student Taiwan in 2022 and third in 2023. These were team results.
 
-[View team experience →](/experience/)
+[Experience →](/about/#experience)

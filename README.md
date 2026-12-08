@@ -1,6 +1,6 @@
 # Yen-Ta Lin
 
-I'm an ECE master's student at Carnegie Mellon University working where models meet hardware: LLM inference under memory pressure, low-bit quantization, and Linux kernel and real-time systems.
+I'm an ECE master's student at Carnegie Mellon University. I work on LLM inference under memory pressure, low-bit quantization, and Linux kernel and real-time systems.
 
 - 🌐 Website: [yentalin.github.io/portfolio](https://yentalin.github.io/portfolio/)
 - 💼 LinkedIn: [linkedin.com/in/yenta1129](https://www.linkedin.com/in/yenta1129/)

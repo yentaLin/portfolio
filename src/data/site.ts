@@ -1,6 +1,6 @@
 export const site = {
   name: 'Yen-Ta Lin',
-  title: 'Yen-Ta Lin — ML Systems & Embedded Systems',
+  title: 'Yen-Ta Lin | ML Systems & Embedded Systems',
   description:
     'Yen-Ta Lin is an ECE master’s student at Carnegie Mellon University building ML systems, on-device LLM inference, and embedded and real-time systems.',
   email: 'linyanda7@gmail.com',
@@ -8,7 +8,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/yenta1129/',
   identity: 'ML Systems · On-Device Inference · Embedded & Real-Time',
   intro:
-    'I’m an ECE master’s student at Carnegie Mellon University working where models meet hardware: LLM inference under memory pressure, low-bit quantization, and Linux kernel and real-time systems. Recently I built KVThrift, a KV-cache offloading engine for LLMs on Apple Silicon, and RTMON, a PREEMPT_RT kernel module for periodic real-time tasks. I want to understand these systems beneath their abstractions, from models and kernels to memory and hardware.',
+    'I’m an ECE master’s student at Carnegie Mellon University. I work on LLM inference under memory pressure, low-bit quantization, and Linux kernel and real-time systems. Recently I built KVThrift, a KV-cache offloading engine for LLMs on Apple Silicon, and RTMON, a PREEMPT_RT kernel module for periodic real-time tasks.',
   background:
     'My work spans electrical engineering at NCKU, STM32 firmware and CAN bus with Formula Racing, LLM quantization research, and data science and R&D internships at MoBagel. I’m now at CMU, focusing on ML systems and embedded systems.',
   quickFacts: [

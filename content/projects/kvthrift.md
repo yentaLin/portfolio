@@ -21,11 +21,11 @@ On Apple Silicon, the LLM and every other application share one pool of unified 
 
 ## What I built
 
-- An **MLX inference engine** for 4-bit LLMs on a 16 GB Mac that returns idle KV cache to macOS under memory pressure, as **256-token blocks** that are either written to SSD or dropped.
-- Saved blocks are **restored layer by layer during prefill**, so reading KV back overlaps with computation.
-- A **memory-watermark controller** that releases KV _before_ macOS raises its memory-pressure level, rather than reacting after it does.
-- A **cost-based release order** that decides which blocks to release first and whether each one is worth writing to SSD.
-- A **Mach VM and IOKit counter-based profiler** that attributes every SSD write to either KV-cache offload or OS swap.
+- An MLX inference engine for 4-bit LLMs on a 16 GB Mac that returns idle KV cache to macOS under memory pressure, as 256-token blocks that are either written to SSD or dropped.
+- Saved blocks are restored layer by layer during prefill, so reading KV back overlaps with computation.
+- A memory-watermark controller that releases KV before macOS raises its memory-pressure level.
+- A cost-based release order that decides which blocks to release first and whether each one is worth writing to SSD.
+- A Mach VM and IOKit counter-based profiler that attributes every SSD write to either KV-cache offload or OS swap.
 
 ## Results
 
