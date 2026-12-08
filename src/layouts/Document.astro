@@ -13,6 +13,7 @@ interface Props {
   updated?: Date;
   pdfHref?: string;
   cover?: string;
+  coverAlt?: string;
   lang?: 'zh-TW' | 'en';
   translationHref?: string;
 }
@@ -27,6 +28,7 @@ const {
   updated,
   pdfHref,
   cover,
+  coverAlt,
   lang,
   translationHref,
 } = Astro.props;
@@ -77,8 +79,10 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
     </div>
   </header>
   {cover && (
-    <figure class="document-cover">
-      <img src={cover} alt={`${title} cover`} width="1536" height="1024" />
+    <figure
+      class:list={['document-cover', { 'project-cover': kind === 'projects' }]}
+    >
+      <img src={cover} alt={coverAlt ?? `${title} cover`} loading="eager" />
     </figure>
   )}
   <div class="document-layout">

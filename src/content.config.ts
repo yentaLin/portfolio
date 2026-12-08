@@ -27,6 +27,8 @@ const projects = defineCollection({
   schema: z.object({
     ...common,
     order: z.number().default(99),
+    cover: z.string().optional(),
+    coverAlt: z.string().optional(),
     role: z.string().optional(),
     period: z.string().optional(),
     links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),

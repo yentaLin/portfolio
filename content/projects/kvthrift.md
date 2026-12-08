@@ -7,6 +7,8 @@ category: ML SYSTEMS
 tags: [MLX, LLM Inference, KV Cache, macOS, Apple Silicon]
 featured: true
 order: 1
+cover: /images/projects/kvthrift/overview.png
+coverAlt: KVThrift overview. A watermark decides when and how much idle KV to release; a value rule decides whether each block is stored on SSD or dropped; stored blocks are read back layer by layer during prefill.
 role: Course project · CMU LLM Systems
 links:
   - label: GitHub
