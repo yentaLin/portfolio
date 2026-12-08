@@ -16,6 +16,8 @@ const paths = [
   '/projects/',
   '/writing/',
   '/experience/',
+  '/projects/kvthrift/',
+  '/projects/rtmon/',
   '/projects/llm-quantization/',
   '/projects/uav-search-rescue/',
   '/projects/formula-control/',

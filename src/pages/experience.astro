@@ -6,7 +6,7 @@ import { experience, education } from '../data/experience';
 
 <Base
   title="Experience"
-  description="Work, research, education, and Formula Racing experience."
+  description="Projects, work, research, education, and Formula Racing experience."
 >
   <header class="page-heading">
     <p class="eyebrow">THE PATH SO FAR</p>
@@ -14,11 +14,17 @@ import { experience, education } from '../data/experience';
       Experience<span class="accent">.</span>
     </h1>
     <p>Learning through research and hands-on engineering.</p>
-    <a class="text-link" href={url('/resume.pdf')}>
-      Download resume ↗
-    </a>
+    <p>
+      <a class="text-link" href={url('/resume-ml.pdf')}>
+        Resume: ML Systems ↗
+      </a>
+      {' · '}
+      <a class="text-link" href={url('/resume-embedded.pdf')}>
+        Resume: Embedded Systems ↗
+      </a>
+    </p>
   </header>
-  {['Work', 'Research', 'Activities'].map((type) => (
+  {['Projects', 'Work', 'Research', 'Activities'].map((type) => (
     <section class="experience-section">
       <h2>{type}</h2>
       {experience

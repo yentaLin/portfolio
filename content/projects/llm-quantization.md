@@ -4,9 +4,9 @@ description: Identifying activation bottlenecks and exploring quality trade-offs
 date: 2025-06-01
 period: 2025.02 — 2025.06
 category: ML SYSTEMS
-tags: [PyTorch, INT4, Llama, Quantization]
+tags: [PyTorch, INT4, Llama, Quantization, Edge AI]
 featured: true
-order: 1
+order: 3
 role: Research project · National Cheng Kung University
 ---
 
@@ -16,9 +16,10 @@ Low-bit quantization reduces storage costs, but different modules respond differ
 
 ## Implementation
 
-- Profiled activation distributions and identified modules sensitive to INT4 quantization.
-- Identified MLP down-projection activations as a major bottleneck, guiding outlier-mitigation experiments.
-- Implemented two-scale piecewise INT4 quantization with MSE-calibrated thresholds.
+- Profiled activation distributions and ran a **module-by-module INT4 sensitivity sweep** on Llama models.
+- Isolated **MLP down-projection activations** as the bottleneck: quantizing them alone raised perplexity from about 10 to 57,633.
+- Implemented a **two-scale piecewise INT4 quantizer** that keeps integer-only 4-bit MACs by tagging each value's region with one extra bit.
+- Built **MSE-based threshold calibration**, comparing 5 search strategies (linear, binary, ternary, regression, Fourier) and adopting a binary search over the 90th–99th percentile to minimize calibration passes.
 
 The focus was on representing different activation ranges more effectively within a limited quantization budget.
 
