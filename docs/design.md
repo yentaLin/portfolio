@@ -2,11 +2,12 @@
 
 ## 資訊架構
 
-- `/`：精簡自介 → 當前探索 → 精選作品 → 近期文章 → 背景與聯絡。
+- 導覽列：Projects · Blog · About。
+- `/`：精簡自介 → 精選作品 → 最新文章 → 聯絡。
 - `/about/`：個人背景、工程興趣與學習方向。
 - `/projects/` 與 `/projects/[id]/`：工程作品列表及長篇技術說明。
-- `/writing/` 與 `/writing/[id]/`：可依標籤瀏覽的文章與閱讀頁。
-- `/experience/`：工作、研究與教育，集中於單一資料檔。
+- `/writing/` 與 `/writing/[id]/`：導覽列稱為 Blog，依 category（Paper Notes / Course Notes / Dev Log）篩選。
+- `/experience/`：轉址到 `/about/#experience`；經歷、教育與履歷下載併入 About。
 
 ## 內容模型
 
@@ -20,7 +21,7 @@ Projects：title、description、date、tags、category、draft、featured、ord
 
 ## 視覺系統
 
-冷灰背景、深藍灰文字、低調藍色強調色。網站文案使用英文與系統 sans-serif，姓名以 serif 呈現，序號、日期與技術標籤使用 monospace。
+紙本筆記風格：米白背景（#faf7f0）、深墨色文字、鏽紅強調色（#a84a22）；深色模式為暖深棕底配淺米字。標題、姓名使用 serif（`--serif`），內文使用系統 sans-serif，序號、日期與技術標籤使用 monospace。
 全站最大寬度 1080px，8px 間距基準。細線只用於列表與章節分界。不使用裝飾卡片、陰影或動畫套件。
 
 ## 來源與編輯原則
